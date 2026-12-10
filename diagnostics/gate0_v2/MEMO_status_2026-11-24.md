@@ -10,6 +10,18 @@
 2. **ζ mapping corrected.** The code weights the sales penalty by \(1-ζ\). The published sensitivity runs labelled "ζ=0.0" and "ζ=0.5" store `ζ = 1.0` and `0.5`, and the main run stores `ζ = 0`. So paper ζ₀ = 1 − code `ζ`, and the caption's ζ₀ = 0.3 is code `ζ = 0.7`, not 0.3 as used on 24 Nov. Rerun with 0.7 (set `g1z`): 2007/08 1.23, 2010/11 1.12, peak 1.82× base in July 2008, correlation with observed 0.69. That is almost the same as the 0.3 run, so ζ does not explain the size or timing gap. No shocks: price 0.94–1.07.
 3. **Stock-to-use: Kilian's explanation does not fit the files we have.** In both the old and new packages, wheat STU equals USDA PSD ending stocks ÷ consumption for **2007/08 alone** in 77 of 77 areas checked (old) and 76 of 77 (new). Maize is about 90 %. Only 2–4 areas per crop changed, and none moved to the 2007–09 mean: Egypt wheat 0.276 → 0.229 (PSD 2007–09 mean 0.309), Paraguay rice 1.222 → 0.229 (mean 0.99). So the files we have don't yet reflect the three-year-mean fix. Either his fix came after these files, or it uses a different source. Ask him. Class F/G, 80 %: we assume he uses PSD; the near-exact 2007/08 match supports that.
 
+4. **The rice 2008 rise comes from the export restrictions alone.** G.1 settings (`g1z`), `score_rice_observed.py`:
+
+| Rice, G.1 settings | 2007/08 | 2010/11 | Peak (× 2000–05 mean) |
+|---|---|---|---|
+| Both shocks | 1.23 | 1.12 | 1.82, Jul 2008 |
+| Restrictions only | 1.21 | 1.15 | 1.83, Jul 2008 |
+| Harvest anomalies only | 1.01 | 0.98 | 1.06, no 2008 rise |
+| Observed (Thai 5 %, CPI-U) | 2.01 | 1.91 | 3.61, Apr 2008 |
+
+   The restriction file has the bans that mattered (VNM from Jul 2007, IND from Oct 2007, THA, KHM, MMR, PAK, EGY, BGD, CHN in 2008). The model's response is half the observed size and peaks three months late. Importer panic buying (e.g. the Philippine tenders of 2008) is not in the model. Question for Kilian; do not tune. Class D (economic simplification), 60–80 %.
+5. **Maize at default settings misbehaves the way rice did** (existing `agrimate/data/gate0_v2/maize_t312_kilian_v2*` runs, against Kilian's CMO corn price deflated by CPI-U). No shocks: the price wanders 0.96–1.63 instead of staying flat. Both shocks: 2007/08 1.24, 2010/11 1.07, peak 3.38× base in Oct 2011, correlation 0.22. Observed: 1.75, 2.13, 2.69× in Jul 2012. Do not use maize results until we have the Fig. G.2 parameters.
+
 | # | Issue | Status |
 |---|---|---|
 | 1 | Runs take 12–20 hours | **Resolved and fixed** (10 Dec): SHEAF host on 2.7.1, wheat Gate 0 holds (J11) |
