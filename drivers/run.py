@@ -59,6 +59,7 @@ def main() -> int:
     p.add_argument("--verbose", action="store_true", default=True)
     p.add_argument("--coupled", action="store_true", help="Gate 1: wheat+rice+maize (GATE1_DESIGN.md)")
     p.add_argument("--xi", type=float, default=0.0, help="Gate 1 substitution scale ξ (0, 0.3, 0.6)")
+    p.add_argument("--crops", default="wheat,rice,maize", help="Crops in a coupled run, comma-separated")
     p.add_argument(
         "--refroot",
         type=Path,
@@ -85,7 +86,8 @@ def main() -> int:
     settings = FIGURE_SETTINGS if args.figure_settings else {}
     crop_params = "Dict{String,Any}(" + ", ".join(f'"{c}" => {v}' for c, v in settings.items()) + ")"
     call = (
-        f'simulate_coupled(params; crops = ("wheat", "rice", "maize"), crop_params = crop_params, ξ = {args.xi}, '
+        f'simulate_coupled(params; crops = ({", ".join(repr(c.strip()).replace(chr(39), chr(34)) for c in args.crops.split(","))},), '
+        f'crop_params = crop_params, ξ = {args.xi}, '
         f't_max = {args.t_max}, inputroot = "{inputroot}", outputroot = "{outputroot}", '
         f'reference_root = "{refroot}", use_cache = {str(args.use_cache).lower()}, '
         f'verbose = {str(args.verbose).lower()})'
