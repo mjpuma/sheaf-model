@@ -4,15 +4,21 @@
 
 **Summary.** Most of the questions we sent Kilian are answered or turned out to be problems on our side. Two things matter. First, our 12–20 hour runs came from a solver library we upgraded by accident. Second, our rice runs used the wheat calibration instead of the rice one. Both are now understood. Two items are still open and need work before Gate 1 (§§2 and 9), and two are waiting on Kilian (§§7 and 8).
 
+## Update, 10 December 2026
+
+1. **Runtime fixed in the SHEAF host.** `agrimate_julia/Manifest.toml` now carries the archive's NLopt 1.0.2 / NLopt_jll 2.7.1 (commit `d082e99`, `UPSTREAM.md` entry). Wheat Gate 0 rerun on it (J11, `diagnostics/gate0_julia/J11_nlopt271.md`): **424 s instead of ~56 h**, and it still reproduces the published run. Base price 1.0591 against 1.0590, 2007/08 ratio 1.362 against 1.361, 2010/11 ratio 1.213 against 1.219, peak 2.305 against 2.223, both in May 2008. Year-end stocks are within 0.5 %. The peak is 0.08 high in that single month; every other month is within about 0.03.
+2. **ζ mapping corrected.** The code weights the sales penalty by \(1-ζ\). The published sensitivity runs labelled "ζ=0.0" and "ζ=0.5" store `ζ = 1.0` and `0.5`, and the main run stores `ζ = 0`. So paper ζ₀ = 1 − code `ζ`, and the caption's ζ₀ = 0.3 is code `ζ = 0.7`, not 0.3 as used on 24 Nov. Rerun with 0.7 (set `g1z`): 2007/08 1.23, 2010/11 1.12, peak 1.82× base in July 2008, correlation with observed 0.69. That is almost the same as the 0.3 run, so ζ does not explain the size or timing gap. No shocks: price 0.94–1.07.
+3. **Stock-to-use: Kilian's explanation does not fit the files we have.** In both the old and new packages, wheat STU equals USDA PSD ending stocks ÷ consumption for **2007/08 alone** in 77 of 77 areas checked (old) and 76 of 77 (new). Maize is about 90 %. Only 2–4 areas per crop changed, and none moved to the 2007–09 mean: Egypt wheat 0.276 → 0.229 (PSD 2007–09 mean 0.309), Paraguay rice 1.222 → 0.229 (mean 0.99). So the files we have don't yet reflect the three-year-mean fix. Either his fix came after these files, or it uses a different source. Ask him. Class F/G, 80 %: we assume he uses PSD; the near-exact 2007/08 match supports that.
+
 | # | Issue | Status |
 |---|---|---|
-| 1 | Runs take 12–20 hours | **Resolved (our mistake)**; fix not yet applied to SHEAF host |
-| 2 | Rice has no 2008 spike, collapses after 2008 | **Mostly resolved**: wrong parameters; spike still ~half observed size |
+| 1 | Runs take 12–20 hours | **Resolved and fixed** (10 Dec): SHEAF host on 2.7.1, wheat Gate 0 holds (J11) |
+| 2 | Rice has no 2008 spike, collapses after 2008 | **Mostly resolved**: wrong parameters; spike still ~half observed size and 3 months late, also with corrected ζ |
 | 3 | Southeast Asia rice stocks run empty | **Resolved**: expected behaviour, much rarer with rice parameters |
 | 4 | Rice units | **Resolved**: paddy equivalents |
 | 5 | Thailand export restriction 2008–09 | **Resolved**: intentional (AMIS) |
 | 6 | Observed prices and CPI deflator | **Resolved** (wheat series missing, minor) |
-| 7 | Stock-to-use and A_d changed between input versions | **Partly explained**; A_d open on Kilian's side |
+| 7 | Stock-to-use and A_d changed between input versions | **Open**: files still use 2007/08 STU, not the 3-yr mean (10 Dec); A_d open on Kilian's side |
 | 8 | Gate 0 tolerance; consumer-split differences | **Resolved**: criterion is peak timing and size |
 | 9 | Crop-specific parameters for maize and soybean | **Open**: new, follows from item 2 |
 | 10 | Model test suite | **Resolved**: unmaintained, not used |
@@ -131,7 +137,7 @@ With the G.1 parameters and no shocks, the world price stays between 0.87 and 1.
 **Yes, on the 2.7.1 environment.** A 312-month single-crop run takes 3–4 minutes on this Mac, and a Gate 1 coupled run should take about the sum of its three crops (roughly 12 minutes). Gate 0 and Gate 1 do not need the cluster. Use it only for ensembles or parameter sweeps.
 
 Two conditions:
-1. **Not on the SHEAF host as it stands.** `agrimate_julia/` still pins NLopt 2.11, which is the slow path. Fix the pin first (item 1, step 1), then confirm wheat J10 on it.
+1. **The SHEAF host is now fine** (10 Dec): `agrimate_julia/` pins 2.7.1 and wheat Gate 0 runs in about 7 minutes (J11).
 2. **From a normal terminal.** Example:
 
 ```bash

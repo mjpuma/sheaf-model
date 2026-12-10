@@ -113,7 +113,8 @@ What you still install locally is the **Julia 1.6.5 interpreter** — the
 language binary, like `python` itself. That is not in GitHub (a Mac `.dmg`
 does not run on Windows). Do not install a current Julia. Do not run
 `Pkg.update()` or `Pkg.resolve()` — `agrimate_julia/Manifest.toml` pins
-the package versions that produced the J10 match.
+the package versions that produced the J11 match (NLopt_jll 2.7.1, as in
+the Zenodo archive).
 
 **Julia 1.6.5 interpreter** (old releases: [julialang.org/downloads/oldreleases](https://julialang.org/downloads/oldreleases/))
 
@@ -271,7 +272,9 @@ Two copies of Agrimate are in use, and they are not the same run.
 
 `agrimate_julia/` in this repo is the published 2024 code. `drivers/run.py`
 runs it. That is the copy J10 was accepted on. A full wheat run takes
-12–20 hours. See 3a.
+about 7 minutes on the archive's NLopt 2.7.1 pin (J11). The 12–20 hours
+seen before December 2026 came from NLopt 2.11, which an earlier
+`Pkg.develop` had pulled in. See 3a.
 
 `/Users/mjp38/GitHub/agrimate` is the current host: PIK branch
 `develop-substitution-claude`, a snapshot of `develop-consumers` at
@@ -302,8 +305,8 @@ Inputs default to `inputs/generated/agrimate_input`. Outputs default to
 `agrimate_julia/data`. Override with `--inputroot` and `--outputroot`, or
 with `AGRIMATE_INPUT` and `AGRIMATE_OUTPUT`.
 
-Keep the machine awake. The solve is one NLopt call per producer per
-step, and the 2010–11 window is the slow part.
+The solve is one NLopt call per producer per step. If a run takes hours,
+check that `NLopt_jll` in `agrimate_julia/Manifest.toml` is still 2.7.1.
 
 ```bash
 python drivers/score.py path/to/output.nc
