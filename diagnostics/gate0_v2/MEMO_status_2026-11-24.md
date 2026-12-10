@@ -28,6 +28,8 @@
    - NLopt 2.11 avoids it only by taking a different rounding path (values differ from the 8th digit at log value 67); it is not a fix. The uninitialized `xnorm` that 2.11 fixed is output-only and not involved.
    - Fix: port Kilian's catch into `producer_initialization.jl` (one block, `UPSTREAM.md` entry). Class B (robustness bug in the published code, fixed upstream), 95–100 %.
    Logs: `g1fig_single_maize.log`, `maize_t0_archive_nl271.log`, `maize_t0_sheaf_nl271_maxeval1e9.log`, `maize_t0_sheaf_nl211.log`.
+   - **Ported (commit `db4da13`).** The fallback fires once, for Western Africa at Nash iteration 150/750, as in Kilian's run. Maize then converges in iteration 475, the same count as on Kilian's host. Wheat and rice never trigger it.
+8. **Gate 1 ξ = 0 identity passes for all three crops.** Coupled wheat + rice + maize (rice on G.1, wheat and maize on defaults) against the three single-crop runs: zero difference in monthly price, quantities and stocks over 312 steps for each crop (`g1fig_coupled_xi0_catch.log`). Maize on default settings is still not usable as a result: on the SHEAF host, 2007/08 1.21, 2010/11 1.05, peak 2.32× in Oct 2001, price range 0.52–2.92. Kilian's host gives a different but also poor path (peak 3.38× in Oct 2011; correlation between the two 0.43). The two code versions differ in more than this catch. Waiting for Fig. G.2 settings.
 
 | # | Issue | Status |
 |---|---|---|
