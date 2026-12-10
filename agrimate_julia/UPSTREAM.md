@@ -96,3 +96,10 @@ wheat run (`diagnostics/gate0_julia/J10_authorbaseline.md`).
   `ξ ≠ 0`. The unit test checks that a missing file raises, that
   `ξ = 0` returns `M = 1` for a wheat index 20% above its reference,
   and that the same index gives `M > 1` for rice and maize.
+- `Manifest.toml`: `NLopt` 1.2.1 → 1.0.2 and `NLopt_jll` 2.11.0 → 2.7.1,
+  copied verbatim from the root `Manifest.toml` in `agrimate-model.zip`.
+  The 2.11 entries came from our J0b `Pkg.develop`, which re-resolved
+  the root environment; the archive never pinned them. On 2.11, SLSQP
+  sales solves run to the evaluation cap, which made full runs take
+  12–20 h. No other Manifest entry was changed (MathOptInterface 1.48
+  and JuMP 1.29 stay as they were when J10 was accepted).

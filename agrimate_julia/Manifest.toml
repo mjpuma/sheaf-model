@@ -1144,16 +1144,16 @@ uuid = "85f8d34a-cbdd-5861-8df4-14fed0d494ab"
 version = "0.14.4"
 
 [[deps.NLopt]]
-deps = ["CEnum", "MathOptInterface", "NLopt_jll"]
-git-tree-sha1 = "624785b15005a0e0f4e462b27ee745dbe5941863"
+deps = ["MathOptInterface", "NLopt_jll"]
+git-tree-sha1 = "3b887e2ef56be3309e68d2546c6178e2d2fa9a60"
 uuid = "76087f3c-5699-56af-9a33-bf431cd00edd"
-version = "1.2.1"
+version = "1.0.2"
 
 [[deps.NLopt_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "afe9c70ead884bf4cbb887f188d2db6d8f09d49c"
+deps = ["Artifacts", "JLLWrappers", "Libdl", "Pkg"]
+git-tree-sha1 = "9b1f15a08f9d00cdb2761dcfa6f453f5d0d6f973"
 uuid = "079eb43e-fd8e-5478-9966-2cf3e3edb778"
-version = "2.11.0+0"
+version = "2.7.1+0"
 
 [[deps.NaNMath]]
 deps = ["OpenLibm_jll"]
