@@ -26,6 +26,12 @@ PROJECT = ROOT / "agrimate_julia"
 DEFAULT_JULIA = Path("/Users/mjp38/GitHub/agrimate-2025/julia/julia-1.6.5/bin/julia")
 DEFAULT_INPUT = ROOT / "inputs" / "generated" / "agrimate_input"
 DEFAULT_OUTPUT = ROOT / "agrimate_julia" / "data"
+# Supplier settings from the supplement figure captions (Kuhla et al. 2025,
+# Fig. G.1 rice). Code ζ = 1 - caption ζ₀. Crops not listed keep the Params
+# defaults (wheat is the published default; maize awaits Fig. G.2 values).
+FIGURE_SETTINGS = {
+    "rice": "(α = 2.2, α_foreign = 2.2, ζ = 0.7, x_minimum = 0.2)",
+}
 
 
 def julia_cmd() -> list[str]:
@@ -60,6 +66,11 @@ def main() -> int:
         help="Root with reference/crop_price_index_<crop>.csv from undisturbed runs (default: --outputroot)",
     )
     p.add_argument(
+        "--figure-settings",
+        action="store_true",
+        help="Crop-specific α, α_foreign, ζ, x_minimum from FIGURE_SETTINGS (single-crop and coupled)",
+    )
+    p.add_argument(
         "--use-cache",
         action="store_true",
         help="Reuse agrimate_cache (Nash init). Default is a fresh init.",
@@ -71,8 +82,10 @@ def main() -> int:
     inputroot = julia_path(args.inputroot)
     outputroot = julia_path(args.outputroot)
     refroot = julia_path(args.refroot) if args.refroot is not None else outputroot
+    settings = FIGURE_SETTINGS if args.figure_settings else {}
+    crop_params = "Dict{String,Any}(" + ", ".join(f'"{c}" => {v}' for c, v in settings.items()) + ")"
     call = (
-        f'simulate_coupled(params; crops = ("wheat", "rice", "maize"), ξ = {args.xi}, '
+        f'simulate_coupled(params; crops = ("wheat", "rice", "maize"), crop_params = crop_params, ξ = {args.xi}, '
         f't_max = {args.t_max}, inputroot = "{inputroot}", outputroot = "{outputroot}", '
         f'reference_root = "{refroot}", use_cache = {str(args.use_cache).lower()}, '
         f'verbose = {str(args.verbose).lower()})'
@@ -99,6 +112,9 @@ params = Params(
     {anomalies}
     {restrictions}
 )
+crop_params = {crop_params}
+{"" if args.coupled else f'apply_crop_overrides!(params, get(crop_params, "{args.crop}", NamedTuple()))'}
+@info "supplier settings" params.crops params.α params.α_foreign params.ε_d params.ε_d_foreign params.ζ params.x_minimum crop_params
 {call}
 """
     cmd = julia_cmd() + ["-e", wrapper]

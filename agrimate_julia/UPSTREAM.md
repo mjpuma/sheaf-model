@@ -103,3 +103,12 @@ wheat run (`diagnostics/gate0_julia/J10_authorbaseline.md`).
   sales solves run to the evaluation cap, which made full runs take
   12–20 h. No other Manifest entry was changed (MathOptInterface 1.48
   and JuMP 1.29 stay as they were when J10 was accepted).
+- `src/simulation.jl`: `apply_crop_overrides!` and a `crop_params` keyword
+  on `simulate_coupled`, so each crop in a coupled run can carry its own
+  `α`, `α_foreign`, `ζ`, `x_minimum` (and `ε_d`, `ε_d_foreign`) instead of
+  one shared `Params` (`GATE1_DESIGN.md` §7). Only those six fields are
+  accepted. `ε_d = 1/α` and `ε_d_foreign = 1/α_foreign` are re-derived
+  unless given, so the result equals `Params(; α = …, …)` field for field.
+  An empty override leaves `Params` unchanged, and `Params` defaults are
+  not edited. The values live in `drivers/run.py` (`FIGURE_SETTINGS`,
+  `--figure-settings`), which applies the same table to single-crop runs.

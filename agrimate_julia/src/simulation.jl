@@ -393,17 +393,37 @@ function simulate(params::Params = Params();
 end
 
 
+const CROP_OVERRIDE_FIELDS = (:α, :α_foreign, :ζ, :x_minimum, :ε_d, :ε_d_foreign)
+
+"""Set crop-specific supplier parameters on `p` (`GATE1_DESIGN.md` §7).
+
+`Params(; α = a)` sets `ε_d = 1/a`; plain `p.α = a` would not, so `ε_d` and
+`ε_d_foreign` are re-derived unless given explicitly.
+"""
+function apply_crop_overrides!(p::Params, overrides)
+    for (k, v) in pairs(overrides)
+        k in CROP_OVERRIDE_FIELDS || error("crop override $k not allowed; allowed: $CROP_OVERRIDE_FIELDS")
+        setproperty!(p, k, Float64(v))
+    end
+    haskey(overrides, :α) && !haskey(overrides, :ε_d) && (p.ε_d = 1 / p.α)
+    haskey(overrides, :α_foreign) && !haskey(overrides, :ε_d_foreign) && (p.ε_d_foreign = 1 / p.α_foreign)
+    return p
+end
+
+
 """Three-crop run (`GATE1_DESIGN.md`).
 
 `t_max = 0` is three independent smokes. `t_max > 0` initializes one
 `Run` per crop, checks that `start` and `N_year` match, loads
 undisturbed purchaser indices (Pbar) when `ξ ≠ 0`, and steps with
 `run_model_coupled!`. Coupled NetCDF goes under `netcdf/coupled/` so it
-does not overwrite a single-crop file.
+does not overwrite a single-crop file. `crop_params` maps a crop name to
+overrides for `apply_crop_overrides!`; crops not listed keep `params`.
 """
 function simulate_coupled(
     params::Params = Params();
     crops = ("wheat", "rice", "maize"),
+    crop_params = Dict{String,Any}(),
     ξ = nothing,
     t_max = 0,
     reference_index = Dict(),
@@ -434,6 +454,7 @@ function simulate_coupled(
             p = deepcopy(params)
             p.crops = String(crop)
             p.ξ = ξ_use
+            apply_crop_overrides!(p, get(crop_params, String(crop), NamedTuple()))
             simulate(
                 p;
                 t_max = 0,
@@ -454,6 +475,7 @@ function simulate_coupled(
         p = deepcopy(params)
         p.crops = g
         p.ξ = ξ_use
+        apply_crop_overrides!(p, get(crop_params, g, NamedTuple()))
         timestamp_begin = now()
         meta = Dict(:params=>struct2dict(p), :simulation_begin=>timestamp_begin)
         tag!(meta; source)
