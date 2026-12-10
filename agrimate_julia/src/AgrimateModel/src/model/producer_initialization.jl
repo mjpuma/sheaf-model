@@ -19,6 +19,7 @@ function equilibrate_producers!(model; κ = 0.25, tol = 1e-9, max_iter = 500, ve
         end
     end
     κ_eff_vec = κ_eff_vec[1:max_iter]
+    failed_producer_ids = Set()
 
     for n_iter = 1:max_iter
         for (i, producer) in enumerate(values(model.producers))
@@ -37,25 +38,45 @@ function equilibrate_producers!(model; κ = 0.25, tol = 1e-9, max_iter = 500, ve
             @unpack X_star = producer.global_params
             @unpack market_constraint, unique_market_constraint = producer.local_params
             # println(producer.id)
-            (x_opt, s_beg_opt) = optimize_periodic_sales(;
-                h = producer.expected_harvests ./ X_avg,
-                x_oth = producer.expected_others_sales ./ X_avg,
-                x_init = producer.optimal_sales ./ X_avg,
-                s_beg_init = producer.storage / X_avg,
-                α,
-                λ,
-                δ,
-                ρ,
-                p_sto,
-                N_year,
-                x_star = X_star / X_avg,
-                x_market = (market_constraint ? producer.market_size / X_avg : nothing),
-                x_market_unique = (unique_market_constraint ? producer.market_size_unique / X_avg : nothing),
-                tol = 0.001 * tol / X_avg,
-                verbose = false,
-                storage_hold_back,
-                maxeval = producer.global_params[:maxeval],
-            )
+            (x_opt, s_beg_opt) = try
+                optimize_periodic_sales(;
+                    h = producer.expected_harvests ./ X_avg,
+                    x_oth = producer.expected_others_sales ./ X_avg,
+                    x_init = producer.optimal_sales ./ X_avg,
+                    s_beg_init = producer.storage / X_avg,
+                    α,
+                    λ,
+                    δ,
+                    ρ,
+                    p_sto,
+                    N_year,
+                    x_star = X_star / X_avg,
+                    x_market = (market_constraint ? producer.market_size / X_avg : nothing),
+                    x_market_unique = (unique_market_constraint ? producer.market_size_unique / X_avg : nothing),
+                    tol = 0.001 * tol / X_avg,
+                    verbose = false,
+                    storage_hold_back,
+                    maxeval = producer.global_params[:maxeval],
+                )
+            catch producer_opt_error
+                # Upstream (Agrimate develop, supplier_initialization.jl): a marginal
+                # producer can make the SLSQP subproblem too ill-conditioned to converge.
+                # Keep its current best response and let the Nash iteration continue.
+                if !(producer.id in failed_producer_ids)
+                    push!(failed_producer_ids, producer.id)
+                    @warn(
+                        "Producer baseline optimization did not converge; keeping its previous " *
+                        "best-response sales.",
+                        producer = producer.id,
+                        nash_iteration = "$n_iter/$max_iter",
+                        X_avg,
+                        x_star = X_star / X_avg,
+                        exception = producer_opt_error,
+                    )
+                    flush(stderr)
+                end
+                (producer.optimal_sales ./ X_avg, producer.storage / X_avg)
+            end
             producer.optimal_sales[:] = x_opt .* X_avg
             producer.storage = s_beg_opt * X_avg
             # println(producer.id,X_avg,producer.optimal_sales[:])

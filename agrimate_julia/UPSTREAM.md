@@ -112,3 +112,14 @@ wheat run (`diagnostics/gate0_julia/J10_authorbaseline.md`).
   An empty override leaves `Params` unchanged, and `Params` defaults are
   not edited. The values live in `drivers/run.py` (`FIGURE_SETTINGS`,
   `--figure-settings`), which applies the same table to single-crop runs.
+- `src/AgrimateModel/src/model/producer_initialization.jl`
+  `equilibrate_producers!`: port of the catch in Agrimate develop
+  (`supplier_initialization.jl`, snapshot `f492df9`). If a producer's
+  baseline `optimize_periodic_sales` throws, keep its current sales and
+  storage for that Nash iteration and warn once per producer. Before, the
+  first failure aborted the run. With Kilian's maize inputs, one producer's
+  SLSQP solve fails in Nash iteration 150 ("bug: more than iter SQP
+  iterations") on NLopt 2.7.1. The untouched archive code fails the same
+  way, and Kilian's code hits and catches the same failure
+  (`diagnostics/gate0_v2/MEMO_status_2026-11-24.md`, item 7 of the
+  10 Dec update). Runs that never throw are unchanged.
