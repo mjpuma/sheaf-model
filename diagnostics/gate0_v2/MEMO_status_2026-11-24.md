@@ -43,7 +43,16 @@
 | Rice 07/08 window, mean change | 0 | +0.7 % | +1.4 % |
 | Rice lowest 07/08 month | 0 | −1.0 % (Nov 2007) | −0.8 % (Nov 2007) |
 
-   - Hard bar 1 (ξ = 0 identity): **pass**, exact. Hard bar 3 (wheat keeps its Gate 0 story): **pass**; the 2008 peak and the 07/08 > 10/11 ordering hold at both ξ. Hard bar 2 (a 2007/08 wheat rise does not lower rice): **fails as written**, by about 1 % in one month (Nov 2007); the window mean is positive. The bar was fixed before the runs and is not reinterpreted here. Hard bar 4 (rice bans carry most of the 2008 rice spike): not yet run at ξ > 0.
+   - Hard bar 1 (ξ = 0 identity): **pass**, exact. Hard bar 3 (wheat keeps its Gate 0 story): **pass**; the 2008 peak and the 07/08 > 10/11 ordering hold at both ξ. Hard bar 2 (a 2007/08 wheat rise does not lower rice): **fails as written**, by about 1 % in one month (Nov 2007); the window mean is positive. The bar was fixed before the runs and is not reinterpreted here. Hard bar 4: see item 10.
+10. **Gate 1 hard bar 4 at ξ > 0 (11 Dec): rice export bans still carry most of the 2008 rice spike. Pass.** Wheat + rice coupled, `--figure-settings`, Kilian inputs; crisis (anomalies + restrictions) vs restrictions-only, same ξ. Outputs `agrimate_julia/data/g1_figset_wr/` and `g1_figset_wr_restr/`. Share = (metric − 1) on restrictions-only, divided by the same excess on the crisis run.
+
+| ξ | Crisis rice 07/08, peak | Restrictions-only 07/08, peak | Share of (peak/base−1) | Share of (07/08−1) |
+|---|---|---|---|---|
+| 0 | 1.231, 1.81× Jul 2008 | 1.209, 1.83× Jul 2008 | 102 % | 91 % |
+| 0.3 | 1.241, 1.83× Jul 2008 | 1.213, 1.83× Jul 2008 | 100 % | 88 % |
+| 0.6 | 1.251, 1.86× Jun 2008 | 1.216, 1.84× Jul 2008 | 98 % | 86 % |
+
+   At ξ = 0.6 the crisis peak is one month earlier than the restrictions-only peak; magnitudes match. "Most" holds at both ξ > 0 values. Wheat on restrictions-only alone does not reproduce its crisis 2007/08 (1.11 against 1.36), which is the expected Gate 0 story and is not this bar.
    - Spillover into rice is small: +1.4 % on the 07/08 window at ξ = 0.6. The factor scales with each crop's own `ε_d`, so rice on G.1 (1/2.2) responds about 36 % more than it would on wheat's 1/3.
 
 | # | Issue | Status |

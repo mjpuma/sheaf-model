@@ -248,6 +248,11 @@ Hard bars:
 3. Wheat keeps its Gate 0 story (2007/08 restriction-led, 2010/11
    production-led).
 4. The rice export bans still carry most of the 2008 rice spike.
+   Checked 2026-12-11 on wheat + rice with `--figure-settings`
+   (maize out): restrictions-only vs crisis at the same ξ. Share of
+   (peak/base − 1): 100 % at ξ = 0.3, 98 % at ξ = 0.6; share of
+   (07/08 − 1): 88 % and 86 %. **Pass.** Numbers in
+   `diagnostics/gate0_v2/MEMO_status_2026-11-24.md` item 10.
 
 Rice and maize single-crop smoke on this host is **met**. Do not start
 Gate 2 until Gate 1 is accepted.
