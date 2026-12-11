@@ -32,6 +32,20 @@
    - **Ported (commit `db4da13`).** The fallback fires once, for Western Africa at Nash iteration 150/750, as in Kilian's run. Maize then converges in iteration 475, the same count as on Kilian's host. Wheat and rice never trigger it.
 8. **Gate 1 ξ = 0 identity passes for all three crops.** Coupled wheat + rice + maize (rice on G.1, wheat and maize on defaults) against the three single-crop runs: zero difference in monthly price, quantities and stocks over 312 steps for each crop (`g1fig_coupled_xi0_catch.log`). Maize on default settings is still not usable as a result: on the SHEAF host, 2007/08 1.21, 2010/11 1.05, peak 2.32× in Oct 2001, price range 0.52–2.92. Kilian's host gives a different but also poor path (peak 3.38× in Oct 2011; correlation between the two 0.43). The two code versions differ in more than this catch. Waiting for Fig. G.2 settings.
 
+9. **Gate 1 ξ > 0 code-path check (11 Dec). This is not a Gate 1 result: maize is still on default settings.** No-shock reference runs per crop with `--figure-settings`, then coupled crisis runs at ξ = 0.3 and 0.6 (outputs `agrimate_julia/data/g1_figset*/`).
+   - **Three crops.** Maize swings −94 % to +136 % against ξ = 0 and its 2000–05 base shifts (1.258 → 1.185 at ξ = 0.3). That feeds back into wheat: at ξ = 0.6 the wheat peak moves to Apr 2011 (2.35×). Not interpretable until maize has Fig. G.2 settings.
+   - **Wheat + rice only** (maize excluded; the factor skips crops not in the run). Against the single-crop runs:
+
+| | ξ = 0 | ξ = 0.3 | ξ = 0.6 |
+|---|---|---|---|
+| Wheat 07/08, 10/11, peak | 1.362, 1.214, 2.09× May 2008 | 1.355, 1.240, 2.08× May 2008 | 1.359, 1.278, 2.05× May 2008 |
+| Rice 07/08, 10/11, peak | 1.231, 1.118, 1.81× Jul 2008 | 1.241, 1.126, 1.83× Jul 2008 | 1.251, 1.134, 1.86× Jun 2008 |
+| Rice 07/08 window, mean change | 0 | +0.7 % | +1.4 % |
+| Rice lowest 07/08 month | 0 | −1.0 % (Nov 2007) | −0.8 % (Nov 2007) |
+
+   - Hard bar 1 (ξ = 0 identity): **pass**, exact. Hard bar 3 (wheat keeps its Gate 0 story): **pass**; the 2008 peak and the 07/08 > 10/11 ordering hold at both ξ. Hard bar 2 (a 2007/08 wheat rise does not lower rice): **fails as written**, by about 1 % in one month (Nov 2007); the window mean is positive. The bar was fixed before the runs and is not reinterpreted here. Hard bar 4 (rice bans carry most of the 2008 rice spike): not yet run at ξ > 0.
+   - Spillover into rice is small: +1.4 % on the 07/08 window at ξ = 0.6. The factor scales with each crop's own `ε_d`, so rice on G.1 (1/2.2) responds about 36 % more than it would on wheat's 1/3.
+
 | # | Issue | Status |
 |---|---|---|
 | 1 | Runs take 12–20 hours | **Resolved and fixed** (10 Dec): SHEAF host on 2.7.1, wheat Gate 0 holds (J11) |

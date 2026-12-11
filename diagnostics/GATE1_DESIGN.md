@@ -198,7 +198,12 @@ wanders from 0.96 to 1.63 with no shocks
 wheat's settings. Before coupled runs, `simulate_coupled` needs per-crop
 overrides of `α`, `α_foreign`, `ζ` and `x_minimum` (taken from Figs. G.1–G.3,
 not fitted). Each crop's \(\xi = 0\) reference is then its own
-crop-specific single-crop run.
+crop-specific single-crop run. Two consequences: the cross response
+\(\xi \rho_{gh} \varepsilon_d^g\) now uses each crop's own \(\varepsilon_d\)
+(rice 1/2.2 against wheat 1/3), and `reference/crop_price_index_<crop>.csv`
+is named by crop only, so references and coupled runs must share an output
+root made with the same settings. Implemented 2026-12-10
+(`--figure-settings`; ξ = 0 identity exact for all three crops).
 
 **Region sets.** After Agrimate’s production and flow cutoffs, the
 regions may not match across crops. The factor only uses crops that have
