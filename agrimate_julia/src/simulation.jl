@@ -393,7 +393,7 @@ function simulate(params::Params = Params();
 end
 
 
-const CROP_OVERRIDE_FIELDS = (:α, :α_foreign, :ζ, :x_minimum, :ε_d, :ε_d_foreign)
+const CROP_OVERRIDE_FIELDS = (:α, :α_foreign, :ζ, :x_minimum, :ε_d, :ε_d_foreign, :τ_exp)
 
 """Set crop-specific supplier parameters on `p` (`GATE1_DESIGN.md` §7).
 

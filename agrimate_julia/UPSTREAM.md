@@ -110,8 +110,9 @@ wheat run (`diagnostics/gate0_julia/J10_authorbaseline.md`).
   accepted. `ε_d = 1/α` and `ε_d_foreign = 1/α_foreign` are re-derived
   unless given, so the result equals `Params(; α = …, …)` field for field.
   An empty override leaves `Params` unchanged, and `Params` defaults are
-  not edited. The values live in `drivers/run.py` (`FIGURE_SETTINGS`,
-  `--figure-settings`), which applies the same table to single-crop runs.
+  not edited. `τ_exp` is also allowed (Fig. G.2 maize). The values live in
+  `drivers/run.py` (`FIGURE_SETTINGS`, `--figure-settings`), which applies
+  the same table to single-crop runs.
 - `src/AgrimateModel/src/model/producer_initialization.jl`
   `equilibrate_producers!`: port of the catch in Agrimate develop
   (`supplier_initialization.jl`, snapshot `f492df9`). If a producer's

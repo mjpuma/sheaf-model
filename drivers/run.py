@@ -27,10 +27,11 @@ DEFAULT_JULIA = Path("/Users/mjp38/GitHub/agrimate-2025/julia/julia-1.6.5/bin/ju
 DEFAULT_INPUT = ROOT / "inputs" / "generated" / "agrimate_input"
 DEFAULT_OUTPUT = ROOT / "agrimate_julia" / "data"
 # Supplier settings from the supplement figure captions (Kuhla et al. 2025,
-# Fig. G.1 rice). Code ζ = 1 - caption ζ₀. Crops not listed keep the Params
-# defaults (wheat is the published default; maize awaits Fig. G.2 values).
+# Figs. G.1 rice, G.2 maize). Code ζ = 1 − caption ζ₀. Crops not listed keep
+# the Params defaults (wheat is the published default).
 FIGURE_SETTINGS = {
     "rice": "(α = 2.2, α_foreign = 2.2, ζ = 0.7, x_minimum = 0.2)",
+    "maize": "(α = 1.5, α_foreign = 2.7, ζ = 0.5, τ_exp = 0.8)",
 }
 
 
