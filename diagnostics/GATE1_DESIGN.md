@@ -272,3 +272,9 @@ Gate 2 until Gate 1 is accepted.
 6. What α, α_I, ζ₀ and x_min did the maize and soybean figures (G.2, G.3)
    use? Is code `ζ = 1 − ζ₀` right, and was `α_domestic` set separately?
    We plan to give each crop its own values in the coupled run (§7).
+   **Update 2026-12-12:** G.2 maize caption read from the published
+   supplement: α = 1.5, α_I = 2.7, ζ₀ = 0.5, τ_exp = 0.8 (xmin unchanged).
+   Wired as code `ζ = 0.5`, `α_foreign = 2.7`, `τ_exp = 0.8`. Single-crop
+   G.2 maize stabilizes vs defaults but still misses the observed 2008/2011
+   peaks (memo item 11). Soybean G.3 still open: α = 2, ζ₀ = 0.5,
+   xmin = 0.1, τ_exp = 0.2.

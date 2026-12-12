@@ -53,6 +53,17 @@
 | 0.6 | 1.251, 1.86× Jun 2008 | 1.216, 1.84× Jul 2008 | 98 % | 86 % |
 
    At ξ = 0.6 the crisis peak is one month earlier than the restrictions-only peak; magnitudes match. "Most" holds at both ξ > 0 values. Wheat on restrictions-only alone does not reproduce its crisis 2007/08 (1.11 against 1.36), which is the expected Gate 0 story and is not this bar.
+11. **Maize Fig. G.2 settings (11–12 Dec).** Caption (`Kuhla_2025_AgrimateSupplement.pdf`): α = 1.5, α_I = 2.7, ζ₀ = 0.5, τ_exp = 0.8 (xmin not changed). Code: `α = 1.5`, `α_foreign = 2.7`, `ζ = 0.5` (= 1 − ζ₀), `τ_exp = 0.8`. In `FIGURE_SETTINGS` / `--figure-settings`. Against Kilian's CPI-U-deflated CMO corn (no retune):
+
+| Maize | 07/08 | 10/11 | Peak | Price range | Corr. w/ observed |
+|---|---|---|---|---|---|
+| Observed | 1.75 | 2.13 | 2.69× Jul 2012 | — | — |
+| Default settings (crisis) | 1.21 | 1.05 | 2.32× Oct 2001 | 0.52–2.92 | 0.15 |
+| G.2 settings (crisis) | 1.11 | 1.04 | 1.39× Jul 2000 | 1.07–1.62 | 0.15 |
+| G.2 undisturbed | 0.98 | 1.01 | 1.41× Jul 2000 | 1.07–1.65 | −0.03 |
+
+   G.2 removes the wild 0.52–2.92 swings but does **not** reproduce the 2008/2011 peaks (peak remains in 2000; 07/08 only 1.11 vs 1.75 observed). Three-crop coupled with figure settings: ξ = 0 identity exact for wheat, rice and maize; at ξ = 0.3 wheat 1.364 / 1.267 / 2.03× Apr 2008, rice 1.245 / 1.121 / 1.82× Jul 2008, maize 1.110 / 1.064 / 1.53× Oct 2000. Outputs `agrimate_julia/data/g1_g2/`. Class F (empirical / calibration gap vs Fig. G.2), 80–95 %: same caption mapping as rice; residual may be inputs, host code, or τ_exp units — not retuned.
+12. **November 2007 rice dip (bar 2), explanation only.** Wheat + rice at ξ = 0.3 vs ξ = 0: monthly rice world price −1.03 % in Nov 2007; the second biweekly step is −2.01 % (1.148 → 1.125). Neighbouring months are flat or up. Mechanism: \(M^{\mathrm{rice}}_s = (P^{\mathrm{wheat}}_s / \bar P^{\mathrm{wheat}}_s)^{\xi \rho \varepsilon_d}\). In the undisturbed wheat reference, India's purchaser index spikes to 8–13 through Nov–Dec 2007 (no crisis forces), while crisis wheat in India is only ~1.7. So \(P/\bar P \approx 0.21\)–0.26 and \(M^{\mathrm{rice}}_{\mathrm{India}} \approx 0.94\) at ξ = 0.3 (η ≈ 0.041). That scales down rice \(A_d\) / \(A_c^*\) relative to ξ = 0 while rice's own restriction-led rise continues (India ban from Oct 2007), so the ξ > 0 path rises less steeply in late November. Largest regional consumer-price drops: Kazakhstan −25 %, Ukraine −17 %; world trade-weighted price still −2 % in that step. Not a coding bug; a consequence of the undisturbed reference choice when some regions' undisturbed indices spike. Bar 2 remains a fail as written; not retuned or reinterpreted.
    - Spillover into rice is small: +1.4 % on the 07/08 window at ξ = 0.6. The factor scales with each crop's own `ε_d`, so rice on G.1 (1/2.2) responds about 36 % more than it would on wheat's 1/3.
 
 | # | Issue | Status |
