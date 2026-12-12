@@ -96,3 +96,31 @@ wheat run (`diagnostics/gate0_julia/J10_authorbaseline.md`).
   `ξ ≠ 0`. The unit test checks that a missing file raises, that
   `ξ = 0` returns `M = 1` for a wheat index 20% above its reference,
   and that the same index gives `M > 1` for rice and maize.
+- `Manifest.toml`: `NLopt` 1.2.1 → 1.0.2 and `NLopt_jll` 2.11.0 → 2.7.1,
+  copied verbatim from the root `Manifest.toml` in `agrimate-model.zip`.
+  The 2.11 entries came from our J0b `Pkg.develop`, which re-resolved
+  the root environment; the archive never pinned them. On 2.11, SLSQP
+  sales solves run to the evaluation cap, which made full runs take
+  12–20 h. No other Manifest entry was changed (MathOptInterface 1.48
+  and JuMP 1.29 stay as they were when J10 was accepted).
+- `src/simulation.jl`: `apply_crop_overrides!` and a `crop_params` keyword
+  on `simulate_coupled`, so each crop in a coupled run can carry its own
+  `α`, `α_foreign`, `ζ`, `x_minimum` (and `ε_d`, `ε_d_foreign`) instead of
+  one shared `Params` (`GATE1_DESIGN.md` §7). Only those six fields are
+  accepted. `ε_d = 1/α` and `ε_d_foreign = 1/α_foreign` are re-derived
+  unless given, so the result equals `Params(; α = …, …)` field for field.
+  An empty override leaves `Params` unchanged, and `Params` defaults are
+  not edited. `τ_exp` is also allowed (Fig. G.2 maize). The values live in
+  `drivers/run.py` (`FIGURE_SETTINGS`, `--figure-settings`), which applies
+  the same table to single-crop runs.
+- `src/AgrimateModel/src/model/producer_initialization.jl`
+  `equilibrate_producers!`: port of the catch in Agrimate develop
+  (`supplier_initialization.jl`, snapshot `f492df9`). If a producer's
+  baseline `optimize_periodic_sales` throws, keep its current sales and
+  storage for that Nash iteration and warn once per producer. Before, the
+  first failure aborted the run. With Kilian's maize inputs, one producer's
+  SLSQP solve fails in Nash iteration 150 ("bug: more than iter SQP
+  iterations") on NLopt 2.7.1. The untouched archive code fails the same
+  way, and Kilian's code hits and catches the same failure
+  (`diagnostics/gate0_v2/MEMO_status_2026-11-24.md`, item 7 of the
+  10 Dec update). Runs that never throw are unchanged.

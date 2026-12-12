@@ -204,7 +204,9 @@ Wall time 2026-10-05T03:22Z to 2026-10-07T11:19Z (~56 h), inflated by
 machine sleep. The 2010–2013 window solved far more slowly than the rest
 of the run (20–36 min/step against 2–3 min/step earlier), with Julia
 holding a full core, so that is solver difficulty rather than system
-load. The `Internal error: encountered unexpected error in runtime`
+load. The cause was NLopt_jll 2.11, pulled in by our J0b `Pkg.develop`.
+On the archive pin (2.7.1) the same run takes about 7 minutes and still
+reproduces the published run ([`J11_nlopt271.md`](J11_nlopt271.md)). The `Internal error: encountered unexpected error in runtime`
 traces in the log are a known Julia 1.6 inference hiccup that the
 runtime recovers from; the same traces appear in the J2, J3 and J9 logs,
 all of which completed with exit 0.

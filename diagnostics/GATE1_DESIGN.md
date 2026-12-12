@@ -183,6 +183,28 @@ for wheat overstated stocks by 23% and gave a 2007/08 price ratio of
 blur the spillover result. Prefer asking for the rice and maize inputs
 to running all three on public data.
 
+Update, December 2026: Kilian's 18 November package (`kilian_v2`) supplies
+rice, maize and soybean inputs, but not the files behind the published
+figures.
+
+**Crop-specific supplier parameters.** Rice only behaves with its own
+Fig. G.1 settings (α = 2.2, α_I = 2.2, ζ₀ = 0.3, x_min = 0.2; code
+`ζ = 1 − ζ₀ = 0.7`). On wheat's settings it has a 12× spike in 2010 and
+the world price falls to 0.29 of base in 2010/11. Maize on wheat's settings
+wanders from 0.96 to 1.63 with no shocks
+(`diagnostics/gate0_v2/MEMO_status_2026-11-24.md`, 10 Dec update).
+`simulate_coupled` deep-copies one `Params` per crop and changes only
+`crops` and `ξ`, so a coupled run as written would run rice and maize on
+wheat's settings. Before coupled runs, `simulate_coupled` needs per-crop
+overrides of `α`, `α_foreign`, `ζ` and `x_minimum` (taken from Figs. G.1–G.3,
+not fitted). Each crop's \(\xi = 0\) reference is then its own
+crop-specific single-crop run. Two consequences: the cross response
+\(\xi \rho_{gh} \varepsilon_d^g\) now uses each crop's own \(\varepsilon_d\)
+(rice 1/2.2 against wheat 1/3), and `reference/crop_price_index_<crop>.csv`
+is named by crop only, so references and coupled runs must share an output
+root made with the same settings. Implemented 2026-12-10
+(`--figure-settings`; ξ = 0 identity exact for all three crops).
+
 **Region sets.** After Agrimate’s production and flow cutoffs, the
 regions may not match across crops. The factor only uses crops that have
 a purchaser with the same region id, which is safe but means some
@@ -226,6 +248,11 @@ Hard bars:
 3. Wheat keeps its Gate 0 story (2007/08 restriction-led, 2010/11
    production-led).
 4. The rice export bans still carry most of the 2008 rice spike.
+   Checked 2026-12-11 on wheat + rice with `--figure-settings`
+   (maize out): restrictions-only vs crisis at the same ξ. Share of
+   (peak/base − 1): 100 % at ξ = 0.3, 98 % at ξ = 0.6; share of
+   (07/08 − 1): 88 % and 86 %. **Pass.** Numbers in
+   `diagnostics/gate0_v2/MEMO_status_2026-11-24.md` item 10.
 
 Rice and maize single-crop smoke on this host is **met**. Do not start
 Gate 2 until Gate 1 is accepted.
@@ -242,3 +269,12 @@ Gate 2 until Gate 1 is accepted.
    or stay independent of each crop’s own price sensitivity?
 5. Does anything in the storage rule assume a single crop, so that
    moving shares between crops could interact badly with restocking?
+6. What α, α_I, ζ₀ and x_min did the maize and soybean figures (G.2, G.3)
+   use? Is code `ζ = 1 − ζ₀` right, and was `α_domestic` set separately?
+   We plan to give each crop its own values in the coupled run (§7).
+   **Update 2026-12-12:** G.2 maize caption read from the published
+   supplement: α = 1.5, α_I = 2.7, ζ₀ = 0.5, τ_exp = 0.8 (xmin unchanged).
+   Wired as code `ζ = 0.5`, `α_foreign = 2.7`, `τ_exp = 0.8`. Single-crop
+   G.2 maize stabilizes vs defaults but still misses the observed 2008/2011
+   peaks (memo item 11). Soybean G.3 still open: α = 2, ζ₀ = 0.5,
+   xmin = 0.1, τ_exp = 0.2.
